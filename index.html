@@ -1389,7 +1389,7 @@ function showConfirmLogout() {
     showConfirm('Sign Out?', 'You will need to sign in again to access the portal.', async () => {
         await signOut(auth);
         showToast('Signed out');
-    });
+    }, 'Log Out');
 }
 
 onAuthStateChanged(auth, async (user) => {
@@ -1475,9 +1475,10 @@ window.nav = (target) => {
     if (target === 'lessons')          setTimeout(() => { populateLessonCourseSelect(); renderLessons(); }, 50);
 };
 
-window.showConfirm = (title, msg, cb) => {
+window.showConfirm = (title, msg, cb, actionLabel) => {
     document.getElementById('confirm-title').textContent = title;
     document.getElementById('confirm-msg').textContent   = msg;
+    document.getElementById('btn-confirm-action').textContent = actionLabel || 'Delete';
     window.confirmCallback = cb;
     toggleModal('confirm', true);
 };
