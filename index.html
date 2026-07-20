@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rare Grade LMS | Admin Portal</title>
+    <title>Innate Reflexions | Admin Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
@@ -144,8 +144,8 @@
     <div class="absolute inset-0 opacity-60" style="background: radial-gradient(circle at 20% 20%, rgba(99,102,241,0.25), transparent 45%), radial-gradient(circle at 80% 80%, rgba(124,58,237,0.22), transparent 45%);"></div>
     <div class="relative w-full max-w-sm">
         <div class="flex flex-col items-center mb-8">
-            <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-lg mb-4">RG</div>
-            <h1 class="text-white font-bold text-xl">Rare Grade</h1>
+            <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-lg mb-4">IR</div>
+            <h1 class="text-white font-bold text-xl">Innate Reflexions</h1>
             <p class="text-slate-500 text-xs">LMS Admin Portal</p>
         </div>
 
@@ -205,7 +205,7 @@
                 <button type="submit" id="su-submit" class="w-full bg-gradient-to-br from-indigo-500 to-violet-600 hover:opacity-90 transition text-white font-semibold text-sm py-3 rounded-xl shadow-lg shadow-indigo-500/20">Create Account</button>
             </form>
         </div>
-        <p class="text-center text-slate-600 text-xs mt-6">Rare Grade LMS · Secured with Firebase Authentication</p>
+        <p class="text-center text-slate-600 text-xs mt-6">Innate Reflexions · Secured with Firebase Authentication</p>
     </div>
 </div>
 
@@ -232,9 +232,9 @@
 <aside id="sidebar" class="bg-[#0d1117] h-screen fixed top-0 left-0 flex flex-col z-50 overflow-hidden flex-shrink-0 shadow-2xl">
     <!-- Logo -->
     <div class="flex items-center gap-3 px-4 py-5 border-b border-white/[0.07] flex-shrink-0">
-        <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-2xl flex items-center justify-center text-white font-bold text-base flex-shrink-0 shadow-lg">RG</div>
+        <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-2xl flex items-center justify-center text-white font-bold text-base flex-shrink-0 shadow-lg">IR</div>
         <div class="sb-text">
-            <p class="text-white font-bold text-base leading-tight">Rare Grade</p>
+            <p class="text-white font-bold text-base leading-tight">Innate Reflexions</p>
             <p class="text-slate-500 text-xs">LMS Admin Portal</p>
         </div>
     </div>
@@ -248,6 +248,11 @@
         <button onclick="nav('courses')" id="nav-courses" class="nav-item w-full flex items-center gap-3 px-3 py-3 rounded-2xl text-left">
             <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 6.5C10.5 5.5 8.5 5 6 5S2.5 5.5 2 6.5V19c.5-1 2.5-1.5 4-1.5s3.5.5 6 1.5M12 6.5C13.5 5.5 15.5 5 18 5s3.5.5 4 1.5V19c-.5-1-2.5-1.5-4-1.5s-4 .5-6 1.5M12 6.5v13"/></svg>
             <span class="sb-text font-medium text-sm">Courses</span>
+        </button>
+        <!-- NEW: Lessons -->
+        <button onclick="nav('lessons')" id="nav-lessons" class="nav-item w-full flex items-center gap-3 px-3 py-3 rounded-2xl text-left">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><path d="M9 7h7M9 11h7"/></svg>
+            <span class="sb-text font-medium text-sm">Lessons</span>
         </button>
         <button onclick="nav('learners')" id="nav-learners" class="nav-item w-full flex items-center gap-3 px-3 py-3 rounded-2xl text-left">
             <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
@@ -449,6 +454,27 @@
                 <input id="course-search" oninput="searchCourses()" placeholder="Search courses…" class="field w-full max-w-xs bg-white border border-gray-200 px-4 py-3 rounded-2xl text-sm">
             </div>
             <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        </section>
+
+        <!-- ── LESSONS ── -->
+        <section id="sec-lessons" class="hidden">
+            <div class="flex items-center justify-between mb-7">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Lessons</h2>
+                    <p class="text-sm text-gray-400 mt-1"><span id="lessons-count">0</span> lesson(s) across all courses</p>
+                </div>
+                <button onclick="openLessonForm()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-2xl font-semibold flex items-center gap-2 shadow-lg transition text-sm">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 4v16m8-8H4"/></svg>
+                    New Lesson
+                </button>
+            </div>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <input id="lesson-search" oninput="filterLessons()" placeholder="Search lessons…" class="field flex-1 min-w-[200px] max-w-xs bg-white border border-gray-200 px-4 py-3 rounded-2xl text-sm">
+                <select id="lesson-course-filter" onchange="filterLessons()" class="field bg-white border border-gray-200 rounded-2xl px-4 py-3 text-sm">
+                    <option value="">All Courses</option>
+                </select>
+            </div>
+            <div id="lessons-list" class="space-y-4"></div>
         </section>
 
         <!-- ── LEARNERS ── -->
@@ -899,6 +925,48 @@
         </form>
     </div>
 
+    <!-- ── LESSON FORM MODAL ── -->
+    <div id="modal-lesson" class="mpanel bg-white w-full max-w-md rounded-3xl shadow-2xl hidden">
+        <div class="px-8 pt-8 pb-5 border-b border-gray-100">
+            <h3 id="lesson-form-title" class="font-bold text-xl">Create New Lesson</h3>
+        </div>
+        <form id="lesson-form" class="p-8 space-y-5 max-h-[80vh] overflow-y-auto">
+            <input type="hidden" id="lesson-edit-key">
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Lesson Title</label>
+                <input type="text" id="lessonf-title" required class="field w-full border border-gray-200 rounded-2xl px-5 py-3.5 text-sm" placeholder="e.g. Introduction to Variables">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Course</label>
+                <select id="lessonf-course" required class="field w-full border border-gray-200 rounded-2xl px-5 py-3.5 text-sm bg-white">
+                    <option value="">— Select Course —</option>
+                </select>
+            </div>
+            <div class="grid grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Lesson Order</label>
+                    <input type="number" id="lessonf-order" min="1" class="field w-full border border-gray-200 rounded-2xl px-5 py-3.5 text-sm" placeholder="1">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Duration</label>
+                    <input type="text" id="lessonf-duration" class="field w-full border border-gray-200 rounded-2xl px-5 py-3.5 text-sm" placeholder="e.g. 20 min">
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Video URL (optional)</label>
+                <input type="url" id="lessonf-video" class="field w-full border border-gray-200 rounded-2xl px-5 py-3.5 text-sm" placeholder="https://…">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Lesson Content / Notes</label>
+                <textarea id="lessonf-content" rows="4" class="field w-full border border-gray-200 rounded-2xl px-5 py-3.5 text-sm resize-none" placeholder="What this lesson covers…"></textarea>
+            </div>
+            <div class="pt-2 flex gap-4">
+                <button type="button" onclick="toggleModal('lesson',false)" class="flex-1 py-4 border border-gray-200 rounded-2xl font-semibold text-sm hover:bg-gray-50 transition">Cancel</button>
+                <button type="submit" class="flex-1 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-semibold text-sm transition">Save Lesson</button>
+            </div>
+        </form>
+    </div>
+
     <!-- ── TEACHER FORM MODAL ── -->
     <div id="modal-teacher" class="mpanel bg-white w-full max-w-md rounded-3xl shadow-2xl hidden">
         <div class="px-8 pt-8 pb-5 border-b border-gray-100">
@@ -1167,11 +1235,13 @@ window.teachersMap      = {};
 window.campusesMap      = {};
 window.testsMap         = {};
 window.marksMap         = {};
+window.lessonsMap       = {};
 window.currentLearnerKey = null;
 window.courseEditKey     = null;
 window.teacherEditKey    = null;
 window.campusEditKey     = null;
 window.testEditKey       = null;
+window.lessonEditKey     = null;
 window.confirmCallback   = null;
 let statusFilter = 'all';
 
@@ -1395,13 +1465,14 @@ window.nav = (target) => {
     if (sec) { sec.classList.remove('hidden'); sec.classList.add('section-in'); setTimeout(() => sec.classList.remove('section-in'), 400); }
     document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
     document.getElementById(`nav-${target}`)?.classList.add('active');
-    const titles = { dashboard:'Dashboard', courses:'Course Catalog', learners:'Learner Registry', teachers:'Teachers', campuses:'Campuses & Schools', marks:'Marks & Results', 'teacher-reports':'Teacher Reports', analytics:'Analytics & Reports', announcements:'Announcements' };
+    const titles = { dashboard:'Dashboard', courses:'Course Catalog', lessons:'Lessons', learners:'Learner Registry', teachers:'Teachers', campuses:'Campuses & Schools', marks:'Marks & Results', 'teacher-reports':'Teacher Reports', analytics:'Analytics & Reports', announcements:'Announcements' };
     document.getElementById('page-title').textContent = titles[target] || target;
     if (target === 'analytics')        setTimeout(renderAnalytics, 150);
     if (target === 'teachers')         setTimeout(() => renderTeachers(), 50);
     if (target === 'campuses')         setTimeout(() => renderCampuses(), 50);
     if (target === 'marks')            setTimeout(() => { initMarksSection(); renderMarksOverview(); }, 50);
     if (target === 'teacher-reports')  setTimeout(() => initTeacherReports(), 100);
+    if (target === 'lessons')          setTimeout(() => { populateLessonCourseSelect(); renderLessons(); }, 50);
 };
 
 window.showConfirm = (title, msg, cb) => {
@@ -1435,6 +1506,7 @@ onValue(ref(db, 'courses'), snap => {
     renderCourses();
     populateCourseSelect();
     populateTeacherCourseSelect();
+    populateLessonCourseSelect();
     updateStats();
 });
 
@@ -1475,6 +1547,12 @@ onValue(ref(db, 'marks'), snap => {
     updateMarksStats();
 });
 
+onValue(ref(db, 'lessons'), snap => {
+    window.lessonsMap = snap.val() || {};
+    renderLessons();
+    renderCourses();
+});
+
 // ─── Stats ────────────────────────────────────────────────
 function updateStats() {
     const learners = Object.values(window.learnersMap);
@@ -1504,8 +1582,11 @@ function renderCourses(filter = '') {
     }
     const enrollment = {};
     Object.values(window.learnersMap).forEach(l => { enrollment[l.assignedCourse] = (enrollment[l.assignedCourse] || 0) + 1; });
+    const lessonCount = {};
+    Object.values(window.lessonsMap).forEach(l => { lessonCount[l.course] = (lessonCount[l.course] || 0) + 1; });
     grid.innerHTML = entries.map(([key, c]) => {
         const count = enrollment[c.title] || 0;
+        const lCount = lessonCount[c.title] || 0;
         const thumb = c.thumbnail || `https://picsum.photos/seed/${encodeURIComponent(c.title)}/600/340`;
         return `<div class="course-card bg-white rounded-3xl overflow-hidden border border-gray-100">
             <div class="relative h-48 overflow-hidden">
@@ -1520,10 +1601,11 @@ function renderCourses(filter = '') {
                     <h4 class="font-semibold text-gray-900 leading-snug">${c.title}</h4>
                     <span class="flex-shrink-0 text-xs bg-indigo-50 text-indigo-600 font-semibold px-2.5 py-1 rounded-lg">${count} enrolled</span>
                 </div>
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-4 mb-3">
                     <span class="text-2xl font-bold text-gray-900">R ${Number(c.price).toLocaleString('en-ZA')}</span>
                     ${c.duration ? `<span class="text-sm text-gray-500">⏱ ${c.duration}</span>` : ''}
                 </div>
+                <button onclick="nav('lessons');setTimeout(()=>{document.getElementById('lesson-course-filter').value='${c.title}';filterLessons();},100)" class="text-xs font-semibold text-violet-600 hover:underline">${lCount} lesson${lCount!==1?'s':''} →</button>
             </div>
         </div>`;
     }).join('');
@@ -1582,6 +1664,120 @@ document.getElementById('course-form').onsubmit = async (e) => {
     else { data.createdAt = Date.now(); await set(push(ref(db,'courses')), data); showToast('Course published!'); }
     toggleModal('course', false); document.getElementById('course-form').reset();
     window.courseEditKey = null; showLoader(false);
+};
+
+// ─── Lessons ──────────────────────────────────────────────
+function populateLessonCourseSelect() {
+    ['lessonf-course', 'lesson-course-filter'].forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const cur = sel.value;
+        sel.innerHTML = id === 'lesson-course-filter'
+            ? '<option value="">All Courses</option>'
+            : '<option value="">— Select Course —</option>';
+        Object.values(window.coursesMap).forEach(c => {
+            sel.innerHTML += `<option value="${c.title}">${c.title}</option>`;
+        });
+        if (cur) sel.value = cur;
+    });
+}
+
+function renderLessons() {
+    const el = document.getElementById('lessons-list');
+    if (!el) return;
+    const courseFilter = document.getElementById('lesson-course-filter')?.value || '';
+    const q = (document.getElementById('lesson-search')?.value || '').toLowerCase();
+    let entries = Object.entries(window.lessonsMap);
+    if (courseFilter) entries = entries.filter(([,l]) => l.course === courseFilter);
+    if (q) entries = entries.filter(([,l]) => (l.title||'').toLowerCase().includes(q));
+    entries.sort((a,b) => {
+        const ca = a[1].course || '', cb = b[1].course || '';
+        if (ca !== cb) return ca.localeCompare(cb);
+        return (a[1].order || 0) - (b[1].order || 0);
+    });
+
+    const countEl = document.getElementById('lessons-count');
+    if (countEl) countEl.textContent = Object.keys(window.lessonsMap).length;
+
+    if (!entries.length) {
+        el.innerHTML = `<div class="bg-white rounded-3xl border border-gray-100 py-16 text-center text-gray-400"><div class="text-5xl mb-4">📘</div><p class="font-medium">No lessons yet. Create your first lesson!</p></div>`;
+        return;
+    }
+    el.innerHTML = entries.map(([key, l]) => {
+        const metaParts = [];
+        if (l.duration) metaParts.push(`⏱ ${l.duration}`);
+        if (l.videoUrl) metaParts.push(`🎬 Video attached`);
+        return `<div class="bg-white rounded-2xl border border-gray-100 p-6 flex items-center justify-between gap-4 hov-card">
+            <div class="flex items-center gap-4 flex-1 min-w-0">
+                <div class="w-11 h-11 flex-shrink-0 rounded-2xl bg-indigo-100 text-indigo-600 font-bold flex items-center justify-center text-sm">${l.order || '—'}</div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-3 mb-1 flex-wrap">
+                        <h4 class="font-bold text-gray-900">${l.title}</h4>
+                        ${l.course ? `<span class="text-xs bg-indigo-50 text-indigo-600 font-semibold px-2.5 py-0.5 rounded-lg flex-shrink-0">${l.course}</span>` : ''}
+                    </div>
+                    ${metaParts.length ? `<p class="text-sm text-gray-500">${metaParts.join(' · ')}</p>` : ''}
+                    ${l.content ? `<p class="text-xs text-gray-400 mt-1 truncate max-w-md">${l.content}</p>` : ''}
+                </div>
+            </div>
+            <div class="flex gap-2 flex-shrink-0">
+                ${l.videoUrl ? `<a href="${l.videoUrl}" target="_blank" rel="noopener" class="bg-violet-50 hover:bg-violet-100 text-violet-600 px-3 py-2 rounded-xl text-xs font-semibold transition">▶ Watch</a>` : ''}
+                <button onclick="editLesson('${key}')" class="bg-slate-100 hover:bg-slate-200 text-gray-700 px-3 py-2 rounded-xl text-xs font-semibold transition">Edit</button>
+                <button onclick="confirmDeleteLesson('${key}')" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-xl text-xs font-semibold transition">Delete</button>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+window.filterLessons = () => renderLessons();
+
+window.openLessonForm = () => {
+    window.lessonEditKey = null;
+    document.getElementById('lesson-form').reset();
+    document.getElementById('lesson-form-title').textContent = 'Create New Lesson';
+    populateLessonCourseSelect();
+    toggleModal('lesson', true);
+};
+
+window.editLesson = (key) => {
+    window.lessonEditKey = key;
+    const l = window.lessonsMap[key];
+    document.getElementById('lesson-form-title').textContent = 'Edit Lesson';
+    document.getElementById('lesson-edit-key').value  = key;
+    document.getElementById('lessonf-title').value    = l.title || '';
+    document.getElementById('lessonf-order').value    = l.order || '';
+    document.getElementById('lessonf-duration').value = l.duration || '';
+    document.getElementById('lessonf-video').value    = l.videoUrl || '';
+    document.getElementById('lessonf-content').value  = l.content || '';
+    populateLessonCourseSelect();
+    setTimeout(() => { document.getElementById('lessonf-course').value = l.course || ''; }, 50);
+    toggleModal('lesson', true);
+};
+
+window.confirmDeleteLesson = (key) => {
+    const l = window.lessonsMap[key];
+    showConfirm('Delete Lesson?', `Delete "${l?.title}"? This cannot be undone.`, async () => {
+        showLoader(true, 'Deleting lesson…');
+        await remove(ref(db, `lessons/${key}`));
+        showLoader(false); showToast('Lesson deleted');
+    });
+};
+
+document.getElementById('lesson-form').onsubmit = async (e) => {
+    e.preventDefault();
+    showLoader(true, 'Saving lesson…');
+    const data = {
+        title:    document.getElementById('lessonf-title').value.trim(),
+        course:   document.getElementById('lessonf-course').value,
+        order:    parseInt(document.getElementById('lessonf-order').value) || null,
+        duration: document.getElementById('lessonf-duration').value.trim(),
+        videoUrl: document.getElementById('lessonf-video').value.trim(),
+        content:  document.getElementById('lessonf-content').value.trim(),
+    };
+    const key = document.getElementById('lesson-edit-key').value;
+    if (key) { await update(ref(db, `lessons/${key}`), data); showToast('Lesson updated!'); }
+    else { data.createdAt = Date.now(); await set(push(ref(db, 'lessons')), data); showToast('Lesson added!'); }
+    toggleModal('lesson', false); document.getElementById('lesson-form').reset();
+    window.lessonEditKey = null; showLoader(false);
 };
 
 // ─── Teachers ─────────────────────────────────────────────
@@ -2003,7 +2199,7 @@ document.getElementById('learner-form').onsubmit = async (e) => {
     };
     if (key) { await update(ref(db,`learners/${key}`), data); showToast('Learner updated!'); }
     else {
-        data.id        = `RG-${new Date().getFullYear()}-${Math.floor(1000+Math.random()*9000)}`;
+        data.id        = `IR-${new Date().getFullYear()}-${Math.floor(1000+Math.random()*9000)}`;
         data.createdAt = Date.now();
         await set(push(ref(db,'learners')), data);
         showToast('Learner added!');
@@ -2663,7 +2859,7 @@ window.previewCertificate = (learnerKey, testKey) => {
     if (!l || !t || !markEntry) return;
     const { pct } = passResult(markEntry.score, t.passMark || 50, t.total || 100);
     const grade    = gradeFromPct(pct);
-    const teacher  = t.teacherKey ? (window.teachersMap[t.teacherKey]?.name || 'Rare Grade') : 'Rare Grade';
+    const teacher  = t.teacherKey ? (window.teachersMap[t.teacherKey]?.name || 'Innate Reflexions') : 'Innate Reflexions';
     const issueDate = new Date().toLocaleDateString('en-ZA', { day:'numeric', month:'long', year:'numeric' });
 
     document.getElementById('certificate-render').innerHTML = buildCertificateHTML(l, t, markEntry, pct, grade, teacher, issueDate);
@@ -2683,9 +2879,9 @@ function buildCertificateHTML(l, t, markEntry, pct, grade, teacher, issueDate) {
 
             <!-- Logo + Brand -->
             <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:28px;">
-                <div style="width:48px;height:48px;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:sans-serif;font-weight:900;font-size:18px;">RG</div>
+                <div style="width:48px;height:48px;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:sans-serif;font-weight:900;font-size:18px;">IR</div>
                 <div style="text-align:left;">
-                    <p style="font-family:sans-serif;font-weight:800;font-size:18px;margin:0;color:white;">Rare Grade</p>
+                    <p style="font-family:sans-serif;font-weight:800;font-size:18px;margin:0;color:white;">Innate Reflexions</p>
                     <p style="font-family:sans-serif;font-size:11px;color:#94a3b8;margin:2px 0 0;">Learning Management System</p>
                 </div>
             </div>
@@ -2731,11 +2927,11 @@ function buildCertificateHTML(l, t, markEntry, pct, grade, teacher, issueDate) {
                     <p style="font-size:10px;color:#94a3b8;font-family:sans-serif;margin:0;">Instructor</p>
                 </div>
                 <div style="text-align:center;">
-                    <div style="background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;font-family:sans-serif;font-weight:900;font-size:14px;">RG</div>
+                    <div style="background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;font-family:sans-serif;font-weight:900;font-size:14px;">IR</div>
                     <p style="font-size:10px;color:#94a3b8;font-family:sans-serif;margin:0;">Official Seal</p>
                 </div>
                 <div style="text-align:center;">
-                    <div style="border-bottom:1px solid #64748b;padding-bottom:4px;margin-bottom:6px;min-width:140px;font-size:15px;color:#e2e8f0;font-style:italic;">Rare Grade LMS</div>
+                    <div style="border-bottom:1px solid #64748b;padding-bottom:4px;margin-bottom:6px;min-width:140px;font-size:15px;color:#e2e8f0;font-style:italic;">Innate Reflexions</div>
                     <p style="font-size:10px;color:#94a3b8;font-family:sans-serif;margin:0;">Authorised by</p>
                 </div>
             </div>
@@ -2749,7 +2945,7 @@ window.printCertificate = () => {
     const certHTML = document.getElementById('cert-print-area')?.outerHTML;
     if (!certHTML) return;
     const win = window.open('', '_blank');
-    win.document.write(`<!DOCTYPE html><html><head><title>Certificate — Rare Grade</title><style>@media print{body{margin:0;}}</style></head><body style="background:#0f172a;padding:32px;">${certHTML}</body></html>`);
+    win.document.write(`<!DOCTYPE html><html><head><title>Certificate — Innate Reflexions</title><style>@media print{body{margin:0;}}</style></head><body style="background:#0f172a;padding:32px;">${certHTML}</body></html>`);
     win.document.close();
     win.focus();
     setTimeout(() => { win.print(); }, 400);
